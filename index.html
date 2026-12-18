@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สื่อการเรียนรู้: รีเลย์ (Relay Module)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.15rem;
+      margin: 0.75rem 0 0.4rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    .image-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f1f5f9;
+      max-width: 680px;
+      margin: 1.25rem auto 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      padding: 0.75rem;
+    }
+
+    .image-caption {
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .image-caption strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+    }
+
+    .info-box.green {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .info-box.amber {
+      border-left-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .sim-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .sim-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .status-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .led {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #cbd5e1;
+      transition: all 0.25s ease;
+    }
+
+    .led.red-on {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .led.green-on {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .btn-toggle {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.8rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .btn-toggle:hover {
+      background: #1e40af;
+    }
+
+    .btn-toggle:active {
+      transform: scale(0.98);
+    }
+
+    .diagram-text {
+      margin-top: 1rem;
+      font-size: 1rem;
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .note {
+      background: #fef2f2;
+      border-left: 4px solid var(--danger);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-size: 0.96rem;
+    }
+
+    .tip-img {
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      color: #1e40af;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>สื่อการเรียนรู้: รีเลย์ (Relay Module)</h1>
+    <p>เรียนรู้ส่วนประกอบ หน้าที่ และหลักการทำงานของโมดูลรีเลย์ 5VDC รุ่น TONGLING JQC-3FF-S-Z</p>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Introduction -->
+    <section>
+      <h2>1. รีเลย์ (Relay) คืออะไร?</h2>
+      <p>
+        <strong>รีเลย์ (Relay)</strong> คือ <strong>สวิตช์ไฟฟ้าที่ควบคุมด้วยแม่เหล็กไฟฟ้า</strong>
+        ใช้สำหรับเปิด-ปิดวงจรไฟฟ้ากำลังสูง (เช่น หลอดไฟบ้าน 220V, พัดลม, มอเตอร์ หรือปั๊มน้ำ)
+        โดยอาศัยสัญญาณไฟฟ้ากำลังต่ำ (เช่น 5VDC จากบอร์ดไมโครคอนโทรลเลอร์ Arduino, ESP32 หรือ KidBright)
+        ช่วยแยกวงจรควบคุมและวงจรโหลดออกจากกันเพื่อความปลอดภัยของอุปกรณ์ควบคุม
+      </p>
+
+      <div class="image-card">
+        <img src="pic.jpg" alt="โมดูลรีเลย์ TONGLING JQC-3FF-S-Z" />
+        <div class="image-caption">
+          <strong>โมดูลรีเลย์ 1 ช่อง รุ่น TONGLING JQC-3FF-S-Z</strong>
+          ใช้แรงดันคอยล์ 5VDC รองรับโหลดสูงสุด 10A 250VAC / 15A 125VAC มีขาควบคุมด้านซ้าย (VCC, GND, IN) และขั้วต่อโหลดด้านขวา (NO, COM, NC)
+        </div>
+      </div>
+
+      <div class="tip-img">
+        <strong>คำแนะนำสำหรับการนำไปใช้งาน (เช่น บน GitHub Pages):</strong> กรุณาวางไฟล์รูปภาพ <code>pic.jpg</code> ไว้ในโฟลเดอร์เดียวกันกับไฟล์ <code>index.html</code> นี้เพื่อให้รูปภาพแสดงผลได้สมบูรณ์
+      </div>
+    </section>
+
+    <!-- Section 2: Components -->
+    <section>
+      <h2>2. ส่วนประกอบของโมดูลรีเลย์</h2>
+      <p>จากรูปตัวอย่างโมดูลรีเลย์สามารถแบ่งส่วนประกอบสำคัญออกเป็น 3 กลุ่มหลัก ได้แก่ ฝั่งควบคุม ฝั่งแสดงสถานะ/วงจรป้องกัน และฝั่งต่อโหลด</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">ส่วนประกอบ / สัญลักษณ์</th>
+            <th style="width: 22%;">ตำแหน่งบนบอร์ด</th>
+            <th>รายละเอียดและหน้าที่</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ตัวรีเลย์ (Relay Body)</strong><br/>TONGLING JQC-3FF-S-Z</td>
+            <td>กล่องสีน้ำเงินตรงกลาง</td>
+            <td>ภายในประกอบด้วยขดลวดแม่เหล็กไฟฟ้า (Coil) และหน้าสัมผัสสวิตช์ (Contact) ใช้แรงดันไฟเลี้ยงคอยล์ <strong>5VDC</strong> เพื่อตัด-ต่อกระแสไฟฟ้า รองรับโหลดสูงสุด <strong>10A 250VAC / 15A 125VAC</strong></td>
+          </tr>
+          <tr>
+            <td><strong>VCC</strong></td>
+            <td>ขาควบคุมด้านซ้าย</td>
+            <td>รับแรงดันไฟฟ้ากระแสตรง <strong>+5V</strong> สำหรับเลี้ยงวงจรและขดลวดรีเลย์</td>
+          </tr>
+          <tr>
+            <td><strong>GND</strong></td>
+            <td>ขาควบคุมด้านซ้าย</td>
+            <td>ขั้วกราวด์ (ขั้วลบ) ของแหล่งจ่ายไฟฝั่งควบคุม</td>
+          </tr>
+          <tr>
+            <td><strong>IN</strong></td>
+            <td>ขาควบคุมด้านซ้าย</td>
+            <td>ขารับสัญญาณควบคุมจากไมโครคอนโทรลเลอร์ เพื่อสั่งให้รีเลย์ทำงาน (เปิด) หรือหยุดทำงาน (ปิด)</td>
+          </tr>
+          <tr>
+            <td><strong>หลอดไฟ LED สีแดง (PWR)</strong></td>
+            <td>มุมล่างซ้าย</td>
+            <td>แสดงสถานะว่ามีไฟเลี้ยง (Power) จ่ายเข้าโมดูลรีเลย์แล้ว</td>
+          </tr>
+          <tr>
+            <td><strong>หลอดไฟ LED สีเขียว (SW)</strong></td>
+            <td>มุมบนซ้าย</td>
+            <td>แสดงสถานะการทำงานของรีเลย์ จะสว่างเมื่อคอยล์ได้รับสัญญาณและหน้าสัมผัสสวิตช์ทำงาน</td>
+          </tr>
+          <tr>
+            <td><strong>ขั้ว NO</strong> (Normally Open)</td>
+            <td>เทอร์มินัลสกรูด้านขวา (ล่าง)</td>
+            <td>หน้าสัมผัส<strong>ปกติเปิด</strong> ในสภาวะปกติจะไม่ต่อกับขา COM แต่จะเชื่อมต่อกับ COM เมื่อรีเลย์ทำงาน</td>
+          </tr>
+          <tr>
+            <td><strong>ขั้ว COM</strong> (Common)</td>
+            <td>เทอร์มินัลสกรูด้านขวา (กลาง)</td>
+            <td>ขั้ว<strong>ร่วม</strong> เป็นจุดต่อสายไฟหลักที่จะถูกสลับไปเชื่อมกับขา NC หรือ NO</td>
+          </tr>
+          <tr>
+            <td><strong>ขั้ว NC</strong> (Normally Closed)</td>
+            <td>เทอร์มินัลสกรูด้านขวา (บน)</td>
+            <td>หน้าสัมผัส<strong>ปกติปิด</strong> ในสภาวะปกติจะต่อถึงกับขา COM และจะถูกตัดออกจาก COM เมื่อรีเลย์ทำงาน</td>
+          </tr>
+          <tr>
+            <td><strong>ไดโอด ตัวต้านทาน และทรานซิสเตอร์</strong></td>
+            <td>อุปกรณ์ SMD ด้านซ้าย</td>
+            <td>ช่วยขยายสัญญาณจากขา IN, จำกัดกระแสให้หลอด LED และป้องกันแรงดันไฟย้อนกลับ (Flyback Diode) จากขดลวดรีเลย์</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: Functions -->
+    <section>
+      <h2>3. หน้าที่หลักของรีเลย์</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>ควบคุมโหลดกำลังสูงด้วยสัญญาณต่ำ</h3>
+          <p>ใช้กระแสไฟฟ้าขนาดเล็กจากบอร์ดควบคุม (เช่น 5V) ไปสั่งเปิด-ปิดอุปกรณ์ไฟฟ้าที่กินกระแสสูงหรือใช้ไฟบ้าน 220VAC ได้</p>
+        </div>
+        <div class="info-box green">
+          <h3>แยกวงจรไฟฟ้า (Electrical Isolation)</h3>
+          <p>ช่วยแยกวงจรควบคุมฝั่งแรงดันต่ำออกจากวงจรโหลดฝั่งแรงดันสูง ลดความเสียหายต่อไมโครคอนโทรลเลอร์หากเกิดไฟกระชากหรือลัดวงจรฝั่งโหลด</p>
+        </div>
+        <div class="info-box amber">
+          <h3>สลับวงจรไฟฟ้า (Switching)</h3>
+          <p>สามารถเลือกใช้งานได้ทั้งแบบ <strong>NO (ปกติเปิด)</strong> เพื่อให้โหลดทำงานเฉพาะตอนสั่งเปิด หรือแบบ <strong>NC (ปกติปิด)</strong> เพื่อให้โหลดทำงานตลอดและตัดออกเมื่อสั่งงาน</p>
+        </div>
+        <div class="info-box">
+          <h3>เพิ่มความปลอดภัยในการใช้งาน</h3>
+          <p>ช่วยให้ระบบอัตโนมัติ (เช่น ระบบรดน้ำต้นไม้อัตโนมัติ, ไฟเปิด-ปิดอัตโนมัติ) ทำงานได้โดยไม่ต้องให้ผู้ใช้งานสัมผัสกับไฟแรงดันสูงโดยตรง</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Working Principle + Interactive Simulation -->
+    <section>
+      <h2>4. หลักการทำงานของรีเลย์ (ทดลองจำลองสถานะ)</h2>
+      <p>การทำงานของรีเลย์อาศัยหลักการ <strong>แม่เหล็กไฟฟ้า</strong> เมื่อมีกระแสไฟฟ้าไหลผ่านขดลวดภายในจะเกิดสนามแม่เหล็กดึงหน้าสัมผัสสวิตช์ให้เปลี่ยนตำแหน่ง</p>
+
+      <div class="sim-box">
+        <div class="sim-status">
+          <div class="status-pill"><span class="led red-on"></span> LED สีแดง (PWR): ติด</div>
+          <div class="status-pill"><span id="swLed" class="led"></span> LED สีเขียว (SW): <span id="swText">ดับ</span></div>
+          <div class="status-pill">หน้าสัมผัสที่เชื่อม: <strong id="contactText" style="color: var(--primary);">COM ↔ NC</strong></div>
+        </div>
+
+        <button class="btn-toggle" id="toggleBtn" onclick="toggleRelay()">กดเพื่อสั่งให้รีเลย์ทำงาน (ON)</button>
+
+        <div class="diagram-text" id="simDesc">
+          <strong>สภาวะปกติ (ไม่ทำงาน / OFF):</strong> ไม่มีสัญญาณกระตุ้นคอยล์ หลอด LED สีเขียวดับ หน้าสัมผัสจะเชื่อมระหว่างขา <strong>COM กับ NC</strong> ส่วนขา <strong>NO</strong> จะเปิดวงจรอยู่
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>ข้อควรระวังในการใช้งานจริง:</strong> ไม่ควรต่อโหลดที่ใช้กระแสหรือแรงดันเกินพิกัดที่ระบุบนตัวรีเลย์ (10A 250VAC / 15A 125VAC) และหากต่อกับไฟบ้าน 220VAC ควรตัดไฟก่อนทุกครั้งและติดตั้งในกล่องป้องกันไฟฟ้าช็อต
+      </div>
+    </section>
+
+    <footer>
+      สื่อการเรียนรู้วิชาอิเล็กทรอนิกส์และระบบควบคุมอัตโนมัติ • จัดทำเป็นไฟล์ HTML
+    </footer>
+  </main>
+
+  <script>
+    let relayOn = false;
+
+    function toggleRelay() {
+      relayOn = !relayOn;
+      const swLed = document.getElementById('swLed');
+      const swText = document.getElementById('swText');
+      const contactText = document.getElementById('contactText');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const simDesc = document.getElementById('simDesc');
+
+      if (relayOn) {
+        swLed.classList.add('green-on');
+        swText.textContent = 'ติด';
+        contactText.textContent = 'COM ↔ NO';
+        contactText.style.color = '#16a34a';
+        toggleBtn.textContent = 'กดเพื่อหยุดการทำงานรีเลย์ (OFF)';
+        toggleBtn.style.background = '#dc2626';
+        simDesc.innerHTML = '<strong>สภาวะทำงาน (ON):</strong> มีสัญญาณส่งเข้าขา IN ทำให้กระแสไหลผ่านขดลวดแม่เหล็กไฟฟ้า หลอด LED สีเขียวติด หน้าสัมผัสถูกดึงให้เปลี่ยนจาก NC มาเชื่อมระหว่างขา <strong>COM กับ NO</strong> ทำให้อุปกรณ์ที่ต่อกับ NO เริ่มทำงาน';
+      } else {
+        swLed.classList.remove('green-on');
+        swText.textContent = 'ดับ';
+        contactText.textContent = 'COM ↔ NC';
+        contactText.style.color = '#1d4ed8';
+        toggleBtn.textContent = 'กดเพื่อสั่งให้รีเลย์ทำงาน (ON)';
+        toggleBtn.style.background = '#1d4ed8';
+        simDesc.innerHTML = '<strong>สภาวะปกติ (ไม่ทำงาน / OFF):</strong> ไม่มีสัญญาณกระตุ้นคอยล์ หลอด LED สีเขียวดับ หน้าสัมผัสจะเชื่อมระหว่างขา <strong>COM กับ NC</strong> ส่วนขา <strong>NO</strong> จะเปิดวงจรอยู่';
+      }
+    }
+  </script>
+</body>
+</html>
